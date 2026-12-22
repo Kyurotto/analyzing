@@ -1,0 +1,15 @@
+# API (ranges keep installs working on current Python 3.11+)
+fastapi>=0.115.6
+uvicorn[standard]>=0.34.0
+python-dotenv>=1.0.1
+pydantic>=2.10.4
+email-validator>=2.2.0
+mysql-connector-python>=9.1.0
+python-multipart>=0.0.20
+pillow>=11.1.0  # inference reads uploaded images
+
+# Heavier training deps stay commented until YOLO/detector work starts:
+# opencv-python-headless
+# torch
+# torchvision
+# ultralytics

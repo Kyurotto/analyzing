@@ -1,4 +1,4 @@
-package com.example.analyzing
+package com.example.logoguard_admin
 
 import io.flutter.embedding.android.FlutterActivity
 
