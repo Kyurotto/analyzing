@@ -48,3 +48,25 @@ app.*.map.json
 .widget_preview/
 # Added by code-review-graph
 .code-review-graph/
+
+# Node / Playwright
+node_modules/
+test-results/
+playwright-report/
+
+# Python / backend
+backend/.venv/
+__pycache__/
+*.pyc
+.env
+backend/.env
+backend/uploads/
+
+# AI datasets / models (keep placeholders)
+ai/dataset/*
+!ai/dataset/.gitkeep
+ai/models/*
+!ai/models/.gitkeep
+
+# Unused Firebase client config
+android/app/google-services.json

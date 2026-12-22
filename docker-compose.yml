@@ -1,0 +1,41 @@
+services:
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-logoguard_root_change_me}
+      MYSQL_DATABASE: logoguard
+      MYSQL_USER: ${MYSQL_USER:-logoguard}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-logoguard_pass_change_me}
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./documentation/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./documentation/seed.sql:/docker-entrypoint-initdb.d/02_seed.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p${MYSQL_ROOT_PASSWORD:-logoguard_root_change_me}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: logoguard
+      DB_USER: ${MYSQL_USER:-logoguard}
+      DB_PASSWORD: ${MYSQL_PASSWORD:-logoguard_pass_change_me}
+      APP_SECRET: ${APP_SECRET:-change_me_to_a_long_random_secret}
+      CORS_ORIGINS: ${CORS_ORIGINS:-*}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${API_PORT:-8000}:8000"
+    volumes:
+      - uploads:/app/uploads
+
+volumes:
+  db_data:
+  uploads:

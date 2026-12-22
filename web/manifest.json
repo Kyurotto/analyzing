@@ -1,11 +1,11 @@
 {
-    "name": "analyzing",
-    "short_name": "analyzing",
+    "name": "LogoGuard",
+    "short_name": "LogoGuard",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#0F766E",
+    "theme_color": "#0F766E",
+    "description": "AI-powered brand authenticity assessment and price estimation.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
