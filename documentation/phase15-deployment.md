@@ -4,7 +4,7 @@ LogoGuard runs as three deployable pieces:
 
 1. MySQL 8 database (`documentation/schema.sql` + `documentation/seed.sql`)
 2. FastAPI backend (`backend/`, Docker image included)
-3. Static Flutter Web builds (user app in `build/web`, admin in `admin/build/web`) plus Android/iOS builds of the mobile app
+3. Static Flutter Web build (`build/web`, includes the admin dashboard at `/#/admin`) plus Android/iOS builds of the mobile app
 
 ## Backend + MySQL with Docker Compose
 
@@ -37,11 +37,9 @@ Put a TLS-terminating reverse proxy (Nginx/Caddy/cloud LB) in front and expose o
 
 ```powershell
 flutter build web --no-wasm-dry-run --dart-define=API_BASE_URL=https://api.example.com
-cd admin
-flutter build web --no-wasm-dry-run --dart-define=API_BASE_URL=https://api.example.com
 ```
 
-Serve `build/web` and `admin/build/web` from HTTPS static hosting. Set `CORS_ORIGINS` to their exact origins (comma-separated, no trailing slash). When `CORS_ORIGINS=*`, credentialed CORS is disabled; set explicit origins for browser deployments.
+Serve `build/web` from HTTPS static hosting. The admin dashboard is served from the same build at `/#/admin`. Set `CORS_ORIGINS` to the app origin (comma-separated, no trailing slash). When `CORS_ORIGINS=*`, credentialed CORS is disabled; set explicit origins for browser deployments.
 
 ## Android release
 
@@ -62,7 +60,7 @@ flutter build appbundle --release --dart-define=API_BASE_URL=https://api.example
   `UPDATE users SET role='admin' WHERE email='admin@example.com';`
 - Persist and back up `backend/uploads/` (or the `uploads` volume) and MySQL `db_data`.
 - Train and place `ai/models/classifier.json` (or set `MODEL_ARTIFACT`) for real inference; otherwise placeholder results are returned.
-- Verify `/api/health`, login, scan upload, history, price comparison, and admin dashboard after deploy.
+- Verify `/api/health`, login, scan upload, history, price comparison, and the admin dashboard at `/#/admin` after deploy.
 
 ## Checks
 

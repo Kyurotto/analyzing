@@ -1,29 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'api.dart';
-
-void main() {
-  runApp(const AdminApp());
-}
-
-class AdminApp extends StatelessWidget {
-  const AdminApp({super.key, this.api});
-  final AdminApi? api;
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'LogoGuard Admin',
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF0F766E)),
-        scaffoldBackgroundColor: const Color(0xFFF4F7F7),
-        useMaterial3: true,
-      ),
-      home: AdminRoot(api: api),
-    );
-  }
-}
+import '../../app/admin_api.dart';
 
 class AdminRoot extends StatefulWidget {
   const AdminRoot({super.key, this.api});

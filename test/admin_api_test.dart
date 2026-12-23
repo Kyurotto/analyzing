@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart';
 import 'package:http/testing.dart';
-import 'package:logoguard_admin/api.dart';
+import 'package:logoguard/app/admin_api.dart';
 
 void main() {
   test('login stores token and role', () async {

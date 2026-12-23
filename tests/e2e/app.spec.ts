@@ -53,3 +53,14 @@ test('home layout has no horizontal overflow', async ({ page }) => {
   );
   expect(overflow).toBe(false);
 });
+
+test('admin dashboard route loads and fits the viewport', async ({ page }) => {
+  await page.goto('/#/admin');
+  await expect(page.getByRole('button', { name: 'Sign in' })).toBeVisible({ timeout: 30000 });
+  await expect(page.getByRole('textbox', { name: 'Email' })).toBeVisible();
+
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth > window.innerWidth + 2,
+  );
+  expect(overflow).toBe(false);
+});

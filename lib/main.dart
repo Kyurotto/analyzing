@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'app/app_state.dart';
 import 'app/theme.dart';
 import 'screens/auth.dart';
+import 'screens/admin/admin_screen.dart';
 import 'screens/home.dart';
 import 'screens/logo.dart';
 import 'screens/product.dart';
@@ -33,7 +34,6 @@ class _LogoGuardAppState extends State<LogoGuardApp> {
         title: 'LogoGuard',
         debugShowCheckedModeBanner: false,
         theme: buildTheme(),
-        initialRoute: '/',
         onGenerateRoute: (settings) {
           final args = settings.arguments;
           Widget page = switch (settings.name) {
@@ -52,6 +52,7 @@ class _LogoGuardAppState extends State<LogoGuardApp> {
             '/price-compare' => PriceCompareScreen(record: args as ScanRecord),
             '/history' => const HistoryScreen(),
             '/profile' => const ProfileScreen(),
+            '/admin' => const AdminRoot(),
             _ => const SplashScreen(),
           };
           return MaterialPageRoute(builder: (_) => page, settings: settings);

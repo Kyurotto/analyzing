@@ -3,8 +3,7 @@
     "code-review-graph": {
       "type": "local",
       "command": [
-        "uvx",
-        "code-review-graph",
+        "C:\\Users\\johnl\\.local\\bin\\code-review-graph.exe",
         "serve",
         "--repo",
         "C:\\Users\\johnl\\All Codes\\analyzing"

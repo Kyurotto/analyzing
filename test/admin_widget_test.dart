@@ -3,8 +3,8 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart';
 import 'package:http/testing.dart';
-import 'package:logoguard_admin/api.dart';
-import 'package:logoguard_admin/main.dart';
+import 'package:logoguard/app/admin_api.dart';
+import 'package:logoguard/screens/admin/admin_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
@@ -16,7 +16,7 @@ void main() {
         200,
       )),
     );
-    await tester.pumpWidget(AdminApp(api: api));
+    await tester.pumpWidget(MaterialApp(home: AdminRoot(api: api)));
     await tester.enterText(find.byKey(const Key('admin-email')), 'user@example.com');
     await tester.enterText(find.byKey(const Key('admin-password')), 'password123');
     await tester.tap(find.byKey(const Key('admin-login-submit')));
@@ -48,7 +48,7 @@ void main() {
         return Response(jsonEncode({'detail': 'not found'}), 404);
       }),
     );
-    await tester.pumpWidget(AdminApp(api: api));
+    await tester.pumpWidget(MaterialApp(home: AdminRoot(api: api)));
     await tester.enterText(find.byKey(const Key('admin-email')), 'admin@example.com');
     await tester.enterText(find.byKey(const Key('admin-password')), 'password123');
     await tester.tap(find.byKey(const Key('admin-login-submit')));

@@ -87,10 +87,13 @@ class AppState extends ChangeNotifier {
   bool _loggedIn = false;
   String _name = '';
   String _email = '';
+  String _role = '';
 
   bool get loggedIn => _loggedIn;
   String get name => _name;
   String get email => _email;
+  String get role => _role;
+  bool get isAdmin => _role == 'admin';
   bool get online => api.token != null;
 
   // Offline demo data; replaced by API history once a session is available.
@@ -136,6 +139,7 @@ class AppState extends ChangeNotifier {
     final user = data['user'];
     _email = fallbackEmail;
     _name = fallbackName ?? (user is Map ? user['name']?.toString() : null) ?? fallbackEmail.split('@').first;
+    _role = user is Map ? user['role']?.toString() ?? '' : '';
     _loggedIn = true;
     notifyListeners();
   }
@@ -143,6 +147,7 @@ class AppState extends ChangeNotifier {
   void _startOfflineSession(String email) {
     _email = email;
     _name = email.split('@').first;
+    _role = '';
     _loggedIn = true;
     notifyListeners();
   }
@@ -171,6 +176,7 @@ class AppState extends ChangeNotifier {
     _loggedIn = false;
     _name = '';
     _email = '';
+    _role = '';
     notifyListeners();
   }
 

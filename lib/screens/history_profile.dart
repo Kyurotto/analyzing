@@ -169,6 +169,15 @@ class ProfileScreen extends StatelessWidget {
           const SizedBox(height: 8),
           Text('Accounts and scans sync with the backend when it is reachable; offline sessions use local demo data.', style: Theme.of(context).textTheme.bodyMedium),
         ])),
+        if (state.isAdmin) ...[
+          const SizedBox(height: 12),
+          SecondaryButton(
+            key: const Key('open-admin'),
+            label: 'Admin dashboard',
+            icon: Icons.admin_panel_settings_outlined,
+            onPressed: () => Navigator.pushNamed(context, '/admin'),
+          ),
+        ],
         const SizedBox(height: 20),
         SecondaryButton(key: const Key('logout'), label: 'Sign out', icon: Icons.logout, onPressed: () {
           state.logout();

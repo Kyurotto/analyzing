@@ -1,6 +1,6 @@
 # Phase 13 - Admin Dashboard
 
-Flutter Web admin dashboard backed by admin-only FastAPI endpoints.
+Admin dashboard merged into the main Flutter app (`lib/screens/admin/` + `lib/app/admin_api.dart`) and backed by admin-only FastAPI endpoints. Open it at `/admin` (`/#/admin` on web), or use the **Admin dashboard** button in Profile when logged in as an admin.
 
 ## Create an admin account
 
@@ -10,7 +10,7 @@ Register normally (app or `POST /api/register`), then promote the user in MySQL:
 UPDATE users SET role='admin' WHERE email='admin@example.com';
 ```
 
-Login now returns `user.role`; the admin app refuses non-admin accounts.
+Login now returns `user.role`; the admin screen refuses non-admin accounts.
 
 ## Backend endpoints (require `role='admin'`)
 
@@ -22,10 +22,11 @@ Login now returns `user.role`; the admin app refuses non-admin accounts.
 
 Non-admin tokens get `403`; missing/invalid tokens get `401`.
 
-## Run the admin app
+## Run the admin dashboard
+
+Run the main app from the repo root and open `/#/admin`, or log in with an admin account and tap **Admin dashboard** in Profile:
 
 ```powershell
-cd admin
 flutter pub get
 flutter run -d chrome --dart-define=API_BASE_URL=http://127.0.0.1:8000
 ```
@@ -42,7 +43,6 @@ The dashboard shows stats cards plus Users / Recent scans / Prices tabs. Prices 
 
 ```powershell
 backend\.venv\Scripts\python.exe -m unittest backend.tests.test_admin
-cd admin
 flutter analyze
 flutter test
 flutter build web
