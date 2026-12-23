@@ -43,3 +43,17 @@ gives you structural context (callers, dependents, test coverage) that file sear
 3. Use `get_affected_flows_tool` to understand impact.
 4. Use `query_graph_tool` pattern="tests_for" to check coverage.
 <!-- /code-review-graph MCP tools -->
+
+## Git Commit & Branch Rules
+
+When creating git commits, follow these steps in order:
+
+1. Create and switch to a new branch (e.g., `git checkout -b <descriptive-branch-name>`) unless already working on a dedicated feature/fix branch.
+2. Stage the relevant changes and write a clear, concise commit message.
+3. Always append a blank line followed by this exact trailer at the very end of every commit message:
+
+```
+Co-Authored-By: opencode-agent[bot] <opencode-agent[bot]@users.noreply.github.com>
+```
+
+4. Push the new branch to the remote repository (`git push -u origin <branch-name>`).
